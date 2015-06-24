@@ -26,7 +26,13 @@ rule = subrule + ;
 ### Grouping into an AST Node
 ```
 // subrule will appear in the AST-subnode 'Element'
-rule = ~(`Element` subrule)
+rule = ~(`Element` subrule);
+
+// The same
+rule = ~("Element" subrule);
+
+// subrule will appear in the AST-subnode ''
+rule = ~( subrule );
 ```
 
 ### Excluding Pieces from the AST
