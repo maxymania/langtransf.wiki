@@ -4,6 +4,13 @@
 rule = ( subrule );
 ```
 
+
+### OR-ing
+```
+// this means eighther a or b
+rule = a | b;
+```
+
 ### Regular expression modifiers
 ```
 // `*` : subrule must appear 0 or more times to match.
