@@ -19,8 +19,8 @@ rule = subrule * ;
 // `+` : subrule must appear 1 or more times to match.
 rule = subrule + ;
 
-// `+` : subrule must appear 0 or 1 time to match.
-rule = subrule + ;
+// `?` : subrule must appear 0 or 1 time to match.
+rule = subrule ? ;
 ```
 
 ### Grouping into an AST Node
@@ -39,4 +39,16 @@ rule = ~( subrule );
 ```
 // `#-` : subrule does not appear in the AST.
 rule = subrule #- ;
+```
+
+### Setting Error reporting Verbose or Mute
+
+```
+// `#verbose` or `#e` outputs an error for every failed branch, even
+// if the whole rule matches.
+rule = ( "a" | "b" | "c" ) #verbose;
+
+// `#mute` or `#E` makes sure, no error is put out, even on an syntax error.
+statement = Ident Ident ";"
+          | "{" statement* #verbose "}" #mute;
 ```
